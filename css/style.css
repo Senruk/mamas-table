@@ -1070,3 +1070,4 @@ footer ul li{color:oklch(0.85 0.015 60);font-size:.9rem}
 .xmas-example{position:absolute;left:.75rem;bottom:.75rem;background:rgba(22,17,14,.72);color:#fff;font-size:.72rem;font-weight:600;padding:.25rem .55rem;border-radius:6px}
 .xmas-credit{font-size:.72rem;line-height:1.4;color:#7a6f66;margin:.35rem 0 .2rem}
 .xmas-credit a{color:inherit;text-decoration:underline}
+.hero > .container{position:relative;z-index:2}
