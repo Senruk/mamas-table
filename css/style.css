@@ -845,3 +845,19 @@ footer ul li a:hover{color:var(--accent)}
 
 /* Room for the announcement bar + taller nav above hero content */
 @media(min-width:901px){.hero{padding-top:10rem}}
+
+/* Sold-out menu items */
+.xmas-card.is-soldout .xmas-media img{filter:grayscale(.85) brightness(.9)}
+.xmas-card.is-soldout:hover{transform:none}
+.xmas-card.is-soldout:hover .xmas-media img{transform:none}
+.xmas-card.is-soldout .xmas-price{background:#5b5048;border-color:#8a7f75}
+.xmas-soldout{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-6deg);
+  background:var(--white);color:var(--xmas-red);
+  font-family:var(--body);font-weight:800;font-size:1rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:.5rem 1.1rem;border:2px solid var(--xmas-red);border-radius:6px;
+  box-shadow:0 6px 20px rgba(0,0,0,.3);white-space:nowrap;
+}
+.xmas-order--off{color:var(--ink-muted);font-weight:600;cursor:default}
+.xmas-order--off:hover{color:var(--ink-muted)}
+@media(max-width:600px){.xmas-soldout{font-size:.75rem;padding:.35rem .7rem}}
