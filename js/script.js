@@ -24,6 +24,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       var isOpen=links.classList.toggle('is-open');
       burger.classList.toggle('is-open',isOpen);
       burger.setAttribute('aria-expanded',isOpen?'true':'false');
+      burger.setAttribute('aria-label',isOpen?'Close menu':'Open menu');
     });
     links.querySelectorAll('a').forEach(function(a){
       a.addEventListener('click',function(){
@@ -179,6 +180,44 @@ document.addEventListener('DOMContentLoaded',()=>{
       : "Hi Mama's Table! I'd like to pre-order from the Christmas menu: "+item;
     a.href='https://api.whatsapp.com/send?phone=447934597451&text='+encodeURIComponent(msg);
   });
+
+
+  // --- Gentle snowfall on [data-snow] sections (Christmas season only) ---
+  (function(){
+    const now=new Date();
+    const inSeason=(now.getMonth()===11 && now.getDate()<=31) || (now.getMonth()===10 && now.getDate()>=20);
+    if(!inSeason || !window.matchMedia('(prefers-reduced-motion:no-preference)').matches) return;
+    document.querySelectorAll('[data-snow]').forEach(host=>{
+      const c=document.createElement('canvas');
+      c.className='snow-canvas';c.setAttribute('aria-hidden','true');
+      host.insertBefore(c,host.firstChild.nextSibling);
+      const ctx=c.getContext('2d');
+      let w,h,flakes=[],running=true,visible=true;
+      const dpr=Math.min(window.devicePixelRatio||1,2);
+      function size(){
+        w=host.clientWidth;
+        h=host.id==='christmas'?(host.querySelector('.xmas-head')?.offsetHeight||480):host.clientHeight;
+        if(host.id==='christmas') host.style.setProperty('--snow-h',h+'px');
+        c.width=w*dpr;c.height=h*dpr;c.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+        const n=Math.round(Math.min(90,w/14));
+        flakes=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.2+.6,s:Math.random()*.5+.25,d:Math.random()*Math.PI*2}));
+      }
+      function tick(){
+        if(!running||!visible){requestAnimationFrame(tick);return;}
+        ctx.clearRect(0,0,w,h);ctx.fillStyle='rgba(255,255,255,.75)';
+        for(const f of flakes){
+          f.y+=f.s;f.d+=.01;f.x+=Math.sin(f.d)*.3;
+          if(f.y>h+4){f.y=-4;f.x=Math.random()*w;}
+          ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();
+        }
+        requestAnimationFrame(tick);
+      }
+      size();window.addEventListener('resize',size);
+      new IntersectionObserver(e=>{visible=e[0].isIntersecting;}).observe(host);
+      document.addEventListener('visibilitychange',()=>{running=!document.hidden;});
+      requestAnimationFrame(tick);
+    });
+  })();
 
   // --- Date-based section visibility ---
   (function(){
