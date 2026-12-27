@@ -175,9 +175,9 @@ document.addEventListener('DOMContentLoaded',()=>{
   // --- WhatsApp links pre-filled with the chosen item ---
   document.querySelectorAll('a[data-item]').forEach(a=>{
     const item=a.getAttribute('data-item');
-    const msg=item==='Christmas pre-order'
-      ? "Hi Mama's Table! I'd like to place a Christmas pre-order 🎄"
-      : "Hi Mama's Table! I'd like to pre-order from the Christmas menu: "+item;
+    const msg=item==='menu'
+      ? "Hi Mama's Table! I'd like to place an order from your menu."
+      : "Hi Mama's Table! I'd like to order: "+item;
     a.href='https://api.whatsapp.com/send?phone=447934597451&text='+encodeURIComponent(msg);
   });
 
@@ -219,15 +219,4 @@ document.addEventListener('DOMContentLoaded',()=>{
     });
   })();
 
-  // --- Date-based section visibility ---
-  (function(){
-    const now = new Date();
-    
-    // Christmas menu: promote until end of Boxing Day 2026
-    const xmasEnd = new Date(2026, 11, 26, 23, 59, 59);
-    if (now > xmasEnd) {
-      document.querySelectorAll('#christmas, .xmas-bar, .hero-xmas-pill, .nav-xmas, .btn-xmas, .xmas-banner-wrap')
-        .forEach(el => { el.style.display = 'none'; });
-    }
-  })();
 });
