@@ -1126,3 +1126,11 @@ footer ul li{color:oklch(0.85 0.015 60);font-size:.9rem}
   .menu27-cols,.deal-extras{grid-template-columns:1fr}
   .menu27-terms .btn-row .btn{width:100%;text-align:center;justify-content:center}
 }
+
+/* Celebration cake prices (products page) */
+.cake-prices{list-style:none;margin:1rem 0 .75rem;padding:0;max-width:540px}
+.cake-prices li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.7rem 0;border-bottom:1px dashed rgba(22,17,14,.2)}
+.cake-prices li span{font-weight:600;color:var(--dark,#16110e)}
+.cake-prices li small{display:block;font-weight:400;font-size:.88rem;color:#6b6058;margin-top:.15rem}
+.cake-prices li strong{font-family:'Alegreya',serif;font-size:1.2rem;white-space:nowrap;color:var(--dark,#16110e)}
+.cake-price-note{font-size:.92rem;color:#5b5048;max-width:540px;line-height:1.55;margin:0 0 .5rem}
